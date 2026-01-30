@@ -1,0 +1,49 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://src/actors/player/player_controller.gd" id="1_pc"]
+[ext_resource type="Script" path="res://src/components/health_component.gd" id="2_hc"]
+[ext_resource type="Script" path="res://src/components/velocity_component.gd" id="3_vc"]
+[ext_resource type="Script" path="res://src/components/hurtbox_component.gd" id="4_hbc"]
+[ext_resource type="Script" path="res://src/components/weapon_handler_component.gd" id="5_whc"]
+[ext_resource type="Script" path="res://src/components/status_effect_manager.gd" id="6_sem"]
+[ext_resource type="Script" path="res://src/components/input_buffer.gd" id="7_ib"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="8_icon"]
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_pc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("8_icon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = null 
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.5, 1.5)
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_hc")
+
+[node name="VelocityComponent" type="Node" parent="."]
+script = ExtResource("3_vc")
+
+[node name="HurtboxComponent" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("4_hbc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent"]
+shape = null
+
+[node name="WeaponHandlerComponent" type="Node2D" parent="."]
+script = ExtResource("5_whc")
+
+[node name="StatusEffectManager" type="Node" parent="."]
+script = ExtResource("6_sem")
+
+[node name="InputBuffer" type="Node" parent="."]
+script = ExtResource("7_ib")
+
+[node name="StateMachine" type="Node" parent="."]

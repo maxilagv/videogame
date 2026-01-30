@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/core/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://src/world/generators/dungeon_generator.gd" id="2_gen"]
+[ext_resource type="PackedScene" path="res://src/actors/player/Player.tscn" id="3_player"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.0, 0.0, 0.0, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="DungeonGenerator" type="Node" parent="." node_paths=PackedStringArray("map_layer", "nav_region")]
+script = ExtResource("2_gen")
+map_layer = NodePath("../TileMapLayer")
+nav_region = NodePath("../NavigationRegion2D")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+use_parent_material = true
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(100, 100)

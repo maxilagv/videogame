@@ -8,8 +8,10 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-GameManager="*res://core/game_manager.gd"
-EventBus="*res://core/event_bus.gd"
+GameManager="*res://src/core/game_manager.gd"
+EventBus="*res://src/core/event_bus.gd"
+SaveManager="*res://src/core/save_manager.gd"
+ItemDatabase="*res://src/core/item_database.gd"
 
 [display]
 
@@ -53,5 +55,16 @@ attack={
 }
 
 
-SaveManager="*res://core/save_manager.gd"
+
+
+[layer_names]
+2d_physics/layer_1="World"
+2d_physics/layer_2="Player"
+2d_physics/layer_3="Enemy"
+2d_physics/layer_4="HitboxPlayer"
+2d_physics/layer_5="HurtboxEnemy"
+
+
+[application]
+run/main_scene="res://src/core/Main.tscn"
 
